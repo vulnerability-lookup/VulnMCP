@@ -20,7 +20,7 @@
 
 ## Installation
 
-Requires Python 3.10+ and [Poetry](https://python-poetry.org/) v2+.
+Requires Python 3.11+ and [Poetry](https://python-poetry.org/) v2+.
 
 ```bash
 git clone https://github.com/vulnerability-lookup/VulnMCP.git

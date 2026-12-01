@@ -8,13 +8,13 @@ VulnMCP is an MCP (Model Context Protocol) server built with [FastMCP](https://g
 
 ## Build & Development
 
-- **Python**: Requires 3.10+
+- **Python**: Requires 3.11+
 - **Package manager**: Poetry (v2+)
 - **Install dependencies**: `poetry install` (CPU-only torch; use `poetry install --extras cuda` on GPU hosts)
 - **Run the MCP server**: `poetry run vulnmcp` (defaults to stdio transport)
 - **Run with specific transport**: `poetry run fastmcp run vulnmcp/server.py --transport http --port 9000`
 - **Add a dependency**: `poetry add <package>` (dev tools: `poetry add --group dev <package>`)
-- **Run the tests**: `poetry run pytest` — fast (<1s), fully offline: HTTP, the PyVulnerabilityLookup client, the GCVE registry, and the transformer pipelines are all faked (see `tests/conftest.py`). CI (`.github/workflows/tests.yml`) runs the suite on Python 3.10 and 3.13.
+- **Run the tests**: `poetry run pytest` — fast (<1s), fully offline: HTTP, the PyVulnerabilityLookup client, the GCVE registry, and the transformer pipelines are all faked (see `tests/conftest.py`). CI (`.github/workflows/tests.yml`) runs the suite on Python 3.11 and 3.13.
 
 ## Architecture
 
@@ -49,8 +49,8 @@ No PEP 508 marker can detect a GPU, so the torch build is selected by extra. `py
 
 | Marker | Source | Resolves to |
 |---|---|---|
-| `sys_platform == 'darwin'` | PyPI (default) | `torch 2.14.1` |
-| `sys_platform != 'darwin' and extra != 'cuda'` | `pytorch-cpu` | `torch 2.14.1+cpu` |
+| `sys_platform == 'darwin'` | PyPI (default) | `torch 2.15.0` |
+| `sys_platform != 'darwin' and extra != 'cuda'` | `pytorch-cpu` | `torch 2.15.0+cpu` |
 | `sys_platform != 'darwin' and extra == 'cuda'` | `pytorch-cuda` | `torch 2.14.1+cu130` |
 
 CPU is therefore the default for a bare `poetry install`; there is deliberately no `cpu` extra, since adding one would overlap the `extra != 'cuda'` branch. All three variants are pinned in `poetry.lock`.
