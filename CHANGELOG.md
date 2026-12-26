@@ -4,6 +4,12 @@ All notable changes to VulnMCP will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- `get_vulnerability` returned empty `comments`, `sightings`, `bundles`, and `linked` lists even when the record had them: the API attaches these sections under `vulnerability-lookup:*` keys. Sightings are limited to the 20 most recent (with `sightings_total`), and `linked` maps each source to the IDs of its records.
+
 ## [2.0.0] - 2026-08-30
 
 ### Added
